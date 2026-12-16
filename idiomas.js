@@ -4,6 +4,12 @@ window.QG_LANGS=[['pt-BR','Português (Brasil)'],['pt-PT','Português (Portugal)
 window.QG_ORDER=['en','es','fr','it','ar','zh','ja','ko','ru'];
 window.QG_DICT={
 "Quadro Geral":["Quadro Geral","Quadro Geral","Quadro Geral","Quadro Geral","Quadro Geral","Quadro Geral","Quadro Geral","Quadro Geral","Quadro Geral"],
+"Valor que está disposto a pagar (opcional)":["Amount you're willing to pay (optional)","Valor que estás dispuesto a pagar (opcional)","Montant que vous êtes prêt à payer (facultatif)","Importo che sei disposto a pagare (facoltativo)","المبلغ الذي ترغب في دفعه (اختياري)","愿意支付的金额（可选）","支払ってもよい金額（任意）","지불할 의향이 있는 금액(선택)","Сумма, которую вы готовы заплатить (необязательно)"],
+"=Valor":["Amount","Importe","Montant","Importo","المبلغ","金额","金額","금액","Сумма"],
+"=Valor a sacar":["Amount to withdraw","Importe a retirar","Montant à retirer","Importo da prelevare","المبلغ المراد سحبه","提现金额","出金額","출금 금액","Сумма вывода"],
+"Informe um valor entre":["Enter an amount between","Indica un importe entre","Indiquez un montant entre","Inserisci un importo tra","أدخل مبلغًا بين","请输入金额，范围","金額を入力してください：","금액을 입력하세요:","Укажите сумму от"],
+"(valor guardado em reais, cotação do dia)":["(stored in Brazilian reais, today's rate)","(guardado en reales brasileños, cotización del día)","(enregistré en réais brésiliens, taux du jour)","(salvato in real brasiliani, cambio del giorno)","(يُحفظ بالريال البرازيلي، بسعر اليوم)","（以巴西雷亚尔保存，按当日汇率）","（ブラジルレアルで保存、本日のレート）","(브라질 헤알로 저장, 오늘 환율)","(хранится в бразильских реалах, курс дня)"],
+"=Moeda":["Currency","Moneda","Devise","Valuta","العملة","货币","通貨","통화","Валюта"],
 "Idioma":["Language","Idioma","Langue","Lingua","اللغة","语言","言語","언어","Язык"],
 "Este documento está disponível apenas em português (Brasil).":["This document is only available in Portuguese (Brazil).","Este documento solo está disponible en portugués (Brasil).","Ce document n'est disponible qu'en portugais (Brésil).","Questo documento è disponibile solo in portoghese (Brasile).","هذه الوثيقة متاحة باللغة البرتغالية (البرازيل) فقط.","本文件仅提供葡萄牙语（巴西）版本。","この文書はポルトガル語（ブラジル）のみで提供されています。","이 문서는 포르투갈어(브라질)로만 제공됩니다.","Этот документ доступен только на португальском (Бразилия)."],
 "Tema claro/escuro":["Light/dark theme","Tema claro/oscuro","Thème clair/sombre","Tema chiaro/scuro","الوضع الفاتح/الداكن","浅色/深色主题","ライト/ダークテーマ","밝은/어두운 테마","Светлая/тёмная тема"],
