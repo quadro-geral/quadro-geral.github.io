@@ -14,6 +14,7 @@ window.QG_DICT={
 "Ver tradução":["See translation","Ver traducción","Voir la traduction","Vedi traduzione","عرض الترجمة","查看译文","翻訳を表示","번역 보기","Показать перевод"],
 "Ver original":["See original","Ver original","Voir l'original","Vedi originale","عرض الأصل","查看原文","原文を表示","원문 보기","Показать оригинал"],
 "Traduzido":["Translated","Traducido","Traduit","Tradotto","مترجم","已翻译","翻訳済み","번역됨","Переведено"],
+"Tradução indisponível agora.":["Translation unavailable right now.","Traducción no disponible ahora.","Traduction indisponible pour le moment.","Traduzione non disponibile al momento.","الترجمة غير متاحة الآن.","翻译暂不可用。","現在翻訳できません。","지금은 번역할 수 없습니다.","Перевод сейчас недоступен."],
 "Idioma":["Language","Idioma","Langue","Lingua","اللغة","语言","言語","언어","Язык"],
 "Este documento está disponível apenas em português (Brasil).":["This document is only available in Portuguese (Brazil).","Este documento solo está disponible en portugués (Brasil).","Ce document n'est disponible qu'en portugais (Brésil).","Questo documento è disponibile solo in portoghese (Brasile).","هذه الوثيقة متاحة باللغة البرتغالية (البرازيل) فقط.","本文件仅提供葡萄牙语（巴西）版本。","この文書はポルトガル語（ブラジル）のみで提供されています。","이 문서는 포르투갈어(브라질)로만 제공됩니다.","Этот документ доступен только на португальском (Бразилия)."],
 "Tema claro/escuro":["Light/dark theme","Tema claro/oscuro","Thème clair/sombre","Tema chiaro/scuro","الوضع الفاتح/الداكن","浅色/深色主题","ライト/ダークテーマ","밝은/어두운 테마","Светлая/тёмная тема"],
