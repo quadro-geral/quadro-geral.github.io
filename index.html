@@ -45,9 +45,9 @@ footer{text-align:center;padding:24px 14px 34px;font-size:13px;color:var(--mut)}
 <button id="me" data-act="nav" data-id="home">Entrar</button><button id="out" data-act="out" style="display:none">Sair</button>
 <button class="pri" data-act="new">＋ Novo pedido</button>
 <nav><button data-act="nav" data-id="home">🏠 Início</button><button data-act="nav" data-id="board">📜 Quadro</button><button data-act="nav" data-id="mine">🎒 Meus</button><button data-act="nav" data-id="bal">💰 Saldo</button><button data-act="nav" data-id="earn">🏦 Saldo dos serviços</button></nav></header>
-<main id="app"><p class="mut">Carregando…</p></main><footer>⚔️ Quadro Geral · <a data-act='terms'>Termos de Uso</a> · <a data-act='privacy'>Política de Privacidade</a> · Contato: <a href='mailto:suportequadrogeral@gmail.com' style='user-select:all'>suportequadrogeral@gmail.com</a><br><small class='u' style='opacity:.7'>💱 <a href='https://www.exchangerate-api.com' target='_blank' rel='noopener'>Rates By Exchange Rate API</a> · v28.12e</small></footer><div id="modal"></div><div id="toast"></div>
+<main id="app"><p class="mut">Carregando…</p></main><footer>⚔️ Quadro Geral · <a data-act='terms'>Termos de Uso</a> · <a data-act='privacy'>Política de Privacidade</a> · Contato: <a href='mailto:suportequadrogeral@gmail.com' style='user-select:all'>suportequadrogeral@gmail.com</a><br><small class='u' style='opacity:.7'>💱 <a href='https://www.exchangerate-api.com' target='_blank' rel='noopener'>Rates By Exchange Rate API</a> · v28.12f</small></footer><div id="modal"></div><div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="idiomas.js?v=28.12e"></script>
+<script src="idiomas.js?v=28.12f"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <script>
 /* 1) Cole aqui os dois valores do seu projeto (Supabase: Project Settings > API). A chave pública é segura de expor: quem protege os dados é o schema.sql. */
@@ -128,11 +128,15 @@ async function list(){const id=++LT;let q=sb.from('board').select('*');if(F.fav)
  q=F.sort==='pop'?q.order('interested',{ascending:false}):F.sort==='val'?q.order('value',{ascending:false,nullsFirst:false}):q.order('created_at',{ascending:false});
  const {data,error}=await q.limit(100);if(id!==LT)return;if(error)return fail(error);
  $('#list').innerHTML=data.map(card).join('')||`<p class='mut'>Nenhum pedido encontrado. Que tal publicar o primeiro?</p>`}
+const PO={},PTR={},PSH=new Set(),PBUSY=new Set();
+const PT=(p,f)=>{PO[p.id]=p;return `<span class='u' data-pt='${p.id}' data-f='${f}'>${esc((PSH.has(p.id)&&PTR[p.id]?PTR[p.id]:p)[f])}</span>`};
+const ptl=id=>PBUSY.has(id)?'⏳ Traduzindo…':PSH.has(id)?'🌐 Ver original':'🌐 Traduzir pedido';
+function ptPaint(id){document.querySelectorAll(`[data-pt='${id}']`).forEach(e=>{e.textContent=(PSH.has(id)&&PTR[id]?PTR[id]:PO[id])[e.dataset.f]||''});document.querySelectorAll(`[data-act=ptr][data-id='${id}']`).forEach(b=>{if(b.dataset.s){b.textContent=PBUSY.has(id)?'⏳':PSH.has(id)?'↩':'🌐';b.title=tr(ptl(id).replace(/^\S+ /,''))}else b.textContent=tr(ptl(id))})}
 function card(p){const c=C[p.category]||C.outros,cl=p.status==='closed',nw=Date.now()-new Date(p.created_at)<864e5&&!cl;
  return `<article class='card ${cl?'cl':''}' data-act='open' data-id='${p.id}'>${nw?`<i class='new'>NOVO</i>`:''}<div class='top'><span>${c[1]} ${esc(c[2])}</span><span class='st ${cl?'c':'o'}'>${cl?'Concluído':'Aberto'}</span></div>
-<h3>${U(p.title)}</h3><p class='d'>${U(p.body)}</p><div class='rw'>${p.value>0?'💰 '+money(p.value):'🤝 Sem valor definido'}${p.deadline?' · ⏳ '+dt(p.deadline+'T12:00'):''}${p.negotiable?' · 💬 Negociável':''}</div>
+<h3>${PT(p,'title')}</h3><p class='d'>${PT(p,'body')}</p><div class='rw'>${p.value>0?'💰 '+money(p.value):'🤝 Sem valor definido'}${p.deadline?' · ⏳ '+dt(p.deadline+'T12:00'):''}${p.negotiable?' · 💬 Negociável':''}</div>
 <div class='ft'><a data-act='prof' data-id='${p.author}'>${U(p.author_emoji)} ${U(p.author_name)}</a><span>${dt(p.created_at)}</span><span>👥 ${p.interested}</span></div>
-<div class='acts'><button class='pri' style='flex:1' data-act='open' data-id='${p.id}'>${me&&p.author===me.id?'Gerenciar':'Tenho interesse'}</button><button data-act='fav' data-id='${p.id}' title='Favoritar'>${FAV.has(p.id)?'★':'☆'}</button></div></article>`}
+<div class='acts'><button class='pri' style='flex:1' data-act='open' data-id='${p.id}'>${me&&p.author===me.id?'Gerenciar':'Tenho interesse'}</button><button data-act='fav' data-id='${p.id}' title='Favoritar'>${FAV.has(p.id)?'★':'☆'}</button>${me&&p.author===me.id?'':`<button data-act='ptr' data-s='1' data-id='${p.id}' title='${PSH.has(p.id)?'Ver original':'Traduzir pedido'}'>${PSH.has(p.id)?'↩':'🌐'}</button>`}</div></article>`}
 async function mine(){if(!need())return;$('#app').innerHTML=`<h3>🎒 Meus pedidos e interesses</h3><div id='list' class='grid' style='margin-top:12px'></div>`;
  const a=(await sb.from('board').select('*').eq('author',me.id)).data||[],ids=((await sb.from('interests').select('post_id').eq('user_id',me.id)).data||[]).map(x=>x.post_id),b=ids.length?(await sb.from('board').select('*').in('id',ids)).data||[]:[];
  $('#list').innerHTML=[...a,...b].sort((x,y)=>y.created_at.localeCompare(x.created_at)).map(card).join('')||`<p class='mut'>Você ainda não publicou nem demonstrou interesse em nada.</p>`}
@@ -142,7 +146,7 @@ async function detail(id){cur=id;const {data:p}=await sb.from('board').select('*
  if(mn){L=(await sb.from('interests').select('*,profiles(name,emoji)').eq('post_id',id).order('created_at')).data||[];RT=(await sb.from('ratings').select('interest_id,stars').eq('post_id',id).eq('from_user',me.id)).data||[]}else if(me)mi=(await sb.from('interests').select('*').eq('post_id',id).eq('user_id',me.id).maybeSingle()).data;
  let CX={};if(mn)CX=(await sb.from('posts').select('close_at,auto_closed_at').eq('id',id).maybeSingle()).data||{};
  const rated=iid=>RT.find(r=>r.interest_id===iid);
- openM(`<div class='top'><span>${c[1]} ${esc(c[2])}</span><span class='st ${p.status==='closed'?'c':'o'}'>${p.status==='closed'?'Concluído':'Aberto'}</span></div><h3>${U(p.title)}</h3><p style='white-space:pre-wrap'>${U(p.body)}</p>${p.extra?`<p class='mut' style='white-space:pre-wrap'>${U(p.extra)}</p>`:''}
+ openM(`<div class='top'><span>${c[1]} ${esc(c[2])}</span><span class='st ${p.status==='closed'?'c':'o'}'>${p.status==='closed'?'Concluído':'Aberto'}</span></div><h3>${PT(p,'title')}</h3><p style='white-space:pre-wrap'>${PT(p,'body')}</p>${p.extra?`<p class='mut' style='white-space:pre-wrap'>${PT(p,'extra')}</p>`:''}${mn?'':`<div><button data-act='ptr' data-id='${id}'>${ptl(id)}</button></div>`}
 <div class='rw'>${p.value>0?'💰 '+money(p.value):'🤝 Sem valor definido'}${p.deadline?' · ⏳ prazo '+dt(p.deadline+'T12:00'):''}${p.negotiable?' · 💬 Aberto a negociações':''}</div>
 <div class='ft'><a data-act='prof' data-id='${p.author}'>${U(p.author_emoji)} ${U(p.author_name)}</a><span>${dt(p.created_at)}</span><span>👥 ${p.interested} interessados</span></div>
 <div class='acts'>${!mn&&p.status==='open'&&!mi?`<button class='pri' data-act='int' data-id='${id}'>Tenho interesse</button>`:''}<button data-act='fav' data-id='${id}'>${FAV.has(id)?'★ Favoritado':'☆ Favoritar'}</button>${mn?`<button data-act='toggle' data-id='${id}' data-s='${p.status==='open'?'closed':'open'}'>${p.status==='open'?'✔ Encerrar pedido':'↩ Reabrir'}</button>`:`<button data-act='rep' data-id='${id}'>🚩 Denunciar</button>`}<button data-act='x'>Fechar</button></div>
@@ -263,6 +267,9 @@ function resetCaptcha(){CAPT='';try{if(window.turnstile&&CFW!=null)turnstile.res
 const ROLES=[['ambos','⚡ Os dois: contratar e trabalhar'],['contratante','💼 Contratante: quero contratar'],['freelancer','🛠️ Freelancer: quero trabalhar']],RLB={ambos:'⚡ Contratante e freelancer',contratante:'💼 Contratante',freelancer:'🛠️ Freelancer'};
 const REASONS=['Conteúdo inadequado','Spam','Serviço físico ou fora do escopo','Golpe ou fraude','Assédio ou desrespeito','Plágio','Outro'];
 const ACT={
+ async ptr(id){if(!need()||PBUSY.has(id)||!PO[id])return;if(PSH.has(id)){PSH.delete(id);return ptPaint(id)}
+  if(!PTR[id]){PBUSY.add(id);ptPaint(id);try{const {data:r,error}=await sb.functions.invoke('traduzir',{body:{post:id,lang:LANG}});if(error)throw error;if(!r||!r.post)throw new Error((r&&(r.error||r.message))||'?');if(r.post.same)toast('Este pedido já está no seu idioma.');else PTR[id]=r.post}catch(e){let c=(e.context&&e.context.status)||e.message;toast(tr('Tradução indisponível agora.')+' ['+String(c).slice(0,100)+']')}PBUSY.delete(id)}
+  if(PTR[id])PSH.add(id);ptPaint(id)},
  trorig(id){ORIG.has(id)?ORIG.delete(id):ORIG.add(id);CHP()},
  trtog(){TRON=!TRON;try{localStorage.setItem('qg_autotr',TRON?'1':'0')}catch(e){}TRFAIL=false;for(const k in TR)if(TR[k]===null)delete TR[k];const e=$('#trerr');if(e)e.textContent='';CHP()},
  repuser(id){if(!need())return;openM(`<h3>🚩 Denunciar usuário</h3><select id='rr'>${opts(REASONS.map(r=>[r,r]))}</select><div class='acts'><button class='pri' data-act='senduser' data-id='${id}'>Enviar denúncia</button><button data-act='x'>Cancelar</button></div>`)},
